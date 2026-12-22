@@ -58,6 +58,9 @@ sudo ./scripts/verify.sh
 - Documents `gpgcheck=1` with `gpgkey=` for real-world repos instead of blindly setting `gpgcheck=0`.
 - Runs the `watcher` container **rootless** as `andrew`, matching RHEL 8/9 security standards.
 
+## EC2 Verification Screenshot
+![IronWeb EC2 dry-run output](docs/screenshots/ec2-setup-dry-run.jpg)
+
 ## Interview Talking Points
 1. **Why does `httpd` fail on port 82 even when `httpd.conf` is valid and `firewalld` allows it?**  
    SELinux restricts `httpd_t` to ports labeled `http_port_t`. You confirm denials via `ausearch -m avc -ts recent` and fix them with `semanage port -a -t http_port_t -p tcp 82`.
