@@ -1,0 +1,18 @@
+# Rootless Podman Containerfile for the `watcher` service
+# Build as non-root user `andrew`:
+#   podman build -t localhost/watcher:1.0 .
+# Run rootless:
+#   podman run -d --name watcher --replace localhost/watcher:1.0
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:latest
+
+LABEL maintainer="rhcsa-lab" \
+      description="Lightweight watcher container for RHCSA EX200 rootless Podman lab"
+
+COPY app.sh /usr/local/bin/app.sh
+RUN chmod 0755 /usr/local/bin/app.sh
+
+# Run as non-root inside the container as well
+USER 1001
+
+CMD ["/usr/local/bin/app.sh"]

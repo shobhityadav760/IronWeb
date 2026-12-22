@@ -1,0 +1,20 @@
+# Custom DNF/YUM Repository Template (RHEL/Rocky/AlmaLinux 8/9)
+# Place at: /etc/yum.repos.d/custom.repo
+#
+# Security best practice for production:
+#   Keep gpgcheck=1 and configure gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+#   Only use gpgcheck=0 inside an isolated, trusted exam/lab mirror with no GPG key available.
+
+[BaseOS]
+name=Local BaseOS Repository
+baseurl=http://content.example.com/rhel8.0/x86_64/dvd/BaseOS
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+
+[AppStream]
+name=Local AppStream Repository
+baseurl=http://content.example.com/rhel8.0/x86_64/dvd/AppStream
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release

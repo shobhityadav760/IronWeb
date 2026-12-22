@@ -1,0 +1,10 @@
+# Chrony NTP client snippet
+# Merge into /etc/chrony.conf (comment out default `pool` lines if offline/isolated)
+
+server utility.domain0.example.com iburst
+
+# Useful verification commands:
+#   systemctl enable --now chronyd
+#   chronyc sources -v
+#   chronyc tracking
+#   timedatectl status
